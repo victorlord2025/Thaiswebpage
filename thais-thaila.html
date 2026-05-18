@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thais Thaila — Psicologia & Bem-Estar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage: #8a9e82;
+  --sage-light: #b5c4ae;
+  --sage-pale: #eef2ec;
+  --cream: #faf8f4;
+  --warm: #f5f0e8;
+  --clay: #c4a882;
+  --clay-dark: #9a7d5e;
+  --charcoal: #2c2c2c;
+  --mid: #6a6a6a;
+  --soft: #9a9a9a;
+  --white: #ffffff;
+  --border: #e0dbd2;
+  --gold: #c9a84c;
+  --rose: #c4898a;
+  --error: #c47474;
+  --success: #7aab7a;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  overflow-x: hidden;
+}
+
+/* CUSTOM CURSOR */
+*, *:hover { cursor: default; }
+a, button { cursor: pointer !important; }
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.4s;
+}
+nav.scrolled {
+  background: rgba(250,248,244,0.95);
+  backdrop-filter: blur(12px);
+  padding: 1rem 4rem;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--sage); }
+.nav-links {
+  display: flex; align-items: center; gap: 2.5rem;
+}
+.nav-link {
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--mid);
+  background: none; border: none; text-decoration: none;
+  transition: color 0.2s; cursor: pointer !important;
+}
+.nav-link:hover { color: var(--charcoal); }
+.nav-cta {
+  background: var(--sage); color: var(--white);
+  padding: 0.7rem 1.8rem; border-radius: 100px;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; border: none; cursor: pointer !important;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--clay-dark); transform: translateY(-1px); }
+.nav-admin-btn {
+  font-size: 0.75rem; color: var(--soft); background: none; border: none;
+  cursor: pointer !important; letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.nav-admin-btn:hover { color: var(--charcoal); }
+
+/* ══════════════════════════════════
+   LANDING PAGE
+══════════════════════════════════ */
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+
+.hero-left {
+  display: flex; flex-direction: column;
+  justify-content: center; padding: 10rem 4rem 6rem;
+  position: relative; z-index: 2;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--sage);
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-tag::before {
+  content: '';
+  width: 32px; height: 1px; background: var(--sage);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  font-weight: 300; line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.75rem;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero h1 em {
+  font-style: italic; color: var(--sage);
+}
+
+.hero-desc {
+  font-size: 1rem; line-height: 1.8; color: var(--mid);
+  max-width: 440px; margin-bottom: 3rem;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; align-items: center;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--charcoal); color: var(--white);
+  padding: 1rem 2.5rem; border-radius: 100px;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; border: none; cursor: pointer !important;
+  transition: all 0.3s;
+}
+.btn-primary:hover { background: var(--sage); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(138,158,130,0.3); }
+
+.btn-secondary {
+  background: none; color: var(--charcoal);
+  padding: 1rem 2rem; border: 1px solid var(--border);
+  border-radius: 100px; font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer !important;
+  transition: all 0.3s;
+}
+.btn-secondary:hover { border-color: var(--sage); color: var(--sage); }
+
+.hero-badge {
+  margin-top: 4rem;
+  display: flex; align-items: center; gap: 1rem;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.badge-stars { font-size: 0.8rem; color: var(--gold); letter-spacing: -0.1em; }
+.badge-text { font-size: 0.8rem; color: var(--soft); }
+.badge-text strong { color: var(--charcoal); font-weight: 500; }
+
+.hero-right {
+  position: relative; overflow: hidden;
+}
+.hero-right::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--warm) 0%, var(--sage-pale) 50%, #dde8d8 100%);
+  z-index: 0;
+}
+
+.hero-img-placeholder {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 0;
+}
+
+/* organic shape overlay */
+.hero-right::after {
+  content: '';
+  position: absolute; left: -80px; top: 0; bottom: 0; width: 160px;
+  background: var(--cream);
+  clip-path: ellipse(100% 100% at 0% 50%);
+  z-index: 2;
+}
+
+.hero-portrait {
+  font-size: 22rem; line-height: 1;
+  filter: grayscale(20%);
+  animation: fadeUp 1s 0.2s ease both;
+}
+
+.floating-card {
+  position: absolute; z-index: 5;
+  background: var(--white); border-radius: 16px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  animation: float 6s ease-in-out infinite;
+}
+.floating-card.card1 { top: 22%; right: 2rem; }
+.floating-card.card2 { bottom: 18%; right: 6rem; animation-delay: 2s; }
+.fc-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--soft); margin-bottom: 0.25rem; }
+.fc-value { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--charcoal); }
+.fc-sub { font-size: 0.75rem; color: var(--sage); margin-top: 0.1rem; }
+
+/* ── SECTIONS ── */
+section { padding: 6rem 4rem; }
+
+.section-tag {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--sage); margin-bottom: 1rem;
+}
+.section-tag::before { content: ''; width: 24px; height: 1px; background: var(--sage); }
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300; line-height: 1.2;
+  letter-spacing: -0.01em; margin-bottom: 1.25rem;
+}
+.section-title em { font-style: italic; color: var(--sage); }
+
+.section-desc { font-size: 0.95rem; line-height: 1.8; color: var(--mid); max-width: 560px; }
+
+/* ABOUT */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img {
+  width: 100%; aspect-ratio: 3/4;
+  background: linear-gradient(160deg, var(--sage-pale), var(--warm));
+  border-radius: 24px 24px 100px 24px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10rem; overflow: hidden;
+}
+.about-accent {
+  position: absolute; bottom: -20px; right: -20px;
+  width: 160px; height: 160px;
+  background: var(--sage-pale); border-radius: 50%;
+  z-index: -1;
+}
+.about-quote {
+  position: absolute; bottom: 30px; left: -20px;
+  background: var(--white); border-radius: 16px; padding: 1.25rem 1.5rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08); max-width: 240px;
+}
+.about-quote blockquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 1rem; line-height: 1.6; color: var(--charcoal);
+}
+.about-quote cite { font-size: 0.75rem; color: var(--soft); margin-top: 0.5rem; display: block; }
+
+.credentials { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.credential {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.875rem 1.25rem; background: var(--warm);
+  border-radius: 12px;
+}
+.cred-icon { font-size: 1.1rem; }
+.cred-text { font-size: 0.85rem; color: var(--mid); line-height: 1.4; }
+.cred-text strong { font-weight: 600; color: var(--charcoal); display: block; }
+
+/* SERVICES */
+.services-section { background: var(--charcoal); }
+.services-section .section-title { color: var(--white); }
+.services-section .section-desc { color: rgba(255,255,255,0.5); }
+.services-section .section-tag { color: var(--sage-light); }
+.services-section .section-tag::before { background: var(--sage-light); }
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+
+.service-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px; padding: 2rem;
+  transition: all 0.4s; position: relative; overflow: hidden;
+  cursor: pointer !important;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--sage), var(--clay));
+  transform: scaleX(0); transition: transform 0.4s;
+  transform-origin: left;
+}
+.service-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); transform: translateY(-4px); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.sc-icon { font-size: 2rem; margin-bottom: 1.25rem; }
+.sc-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 400; color: var(--white);
+  margin-bottom: 0.75rem;
+}
+.sc-desc { font-size: 0.85rem; line-height: 1.7; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+.sc-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; color: var(--sage-light); font-weight: 300;
+}
+.sc-price span { font-size: 0.85rem; color: rgba(255,255,255,0.4); }
+.sc-duration { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 0.25rem; }
+.sc-book-btn {
+  display: block; width: 100%; margin-top: 1.5rem;
+  background: rgba(138,158,130,0.15); border: 1px solid rgba(138,158,130,0.3);
+  color: var(--sage-light); padding: 0.75rem; border-radius: 10px;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer !important; transition: all 0.3s;
+}
+.sc-book-btn:hover { background: var(--sage); color: var(--white); border-color: var(--sage); }
+
+/* PRICING TABLE */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.pricing-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 24px; padding: 2.5rem;
+  transition: all 0.3s; text-align: center;
+}
+.pricing-card.featured {
+  background: var(--charcoal); border-color: var(--charcoal);
+  transform: scale(1.04);
+}
+.pricing-card:hover { transform: scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+.pricing-card.featured:hover { transform: scale(1.06); }
+.pricing-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--soft); margin-bottom: 0.5rem; }
+.pricing-card.featured .pricing-tag { color: var(--sage-light); }
+.pricing-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 300; margin-bottom: 1.5rem;
+}
+.pricing-card.featured .pricing-name { color: var(--white); }
+.pricing-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 300; line-height: 1;
+}
+.pricing-card.featured .pricing-amount { color: var(--white); }
+.pricing-amount sup { font-size: 1.2rem; vertical-align: top; margin-top: 0.5rem; display: inline-block; }
+.pricing-period { font-size: 0.8rem; color: var(--soft); margin: 0.5rem 0 2rem; }
+.pricing-card.featured .pricing-period { color: rgba(255,255,255,0.4); }
+.pricing-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+.pricing-features li {
+  padding: 0.6rem 0; font-size: 0.85rem; color: var(--mid);
+  border-bottom: 1px solid var(--border); display: flex; gap: 0.75rem; align-items: center;
+}
+.pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.1); }
+.pricing-features li::before { content: '✓'; color: var(--sage); font-weight: 700; flex-shrink: 0; }
+.pricing-cta {
+  width: 100%; padding: 0.9rem; border-radius: 100px;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; cursor: pointer !important; transition: all 0.3s;
+  border: 1px solid var(--charcoal); background: none; color: var(--charcoal);
+}
+.pricing-cta:hover { background: var(--charcoal); color: var(--white); }
+.pricing-card.featured .pricing-cta {
+  background: var(--sage); border-color: var(--sage); color: var(--white);
+}
+.pricing-card.featured .pricing-cta:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+
+/* TESTIMONIALS */
+.testimonials-section { background: var(--warm); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.testimonial-card {
+  background: var(--white); border-radius: 20px; padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.test-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: -0.05em; margin-bottom: 1rem; }
+.test-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 1.1rem; line-height: 1.7;
+  color: var(--charcoal); margin-bottom: 1.5rem;
+}
+.test-author { display: flex; align-items: center; gap: 0.75rem; }
+.test-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--sage-pale); display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.test-name { font-size: 0.85rem; font-weight: 600; }
+.test-role { font-size: 0.75rem; color: var(--soft); }
+
+/* BLOG */
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.blog-card {
+  cursor: pointer !important; transition: all 0.3s;
+}
+.blog-card:hover { transform: translateY(-4px); }
+.blog-img {
+  width: 100%; aspect-ratio: 16/10;
+  border-radius: 16px 16px 0 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+}
+.blog-body { background: var(--white); border: 1px solid var(--border); border-top: none; border-radius: 0 0 16px 16px; padding: 1.5rem; }
+.blog-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage); font-weight: 500; margin-bottom: 0.5rem; }
+.blog-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; margin-bottom: 0.75rem; line-height: 1.4; }
+.blog-excerpt { font-size: 0.83rem; color: var(--mid); line-height: 1.7; margin-bottom: 1rem; }
+.blog-meta { font-size: 0.75rem; color: var(--soft); display: flex; gap: 1rem; }
+
+/* CTA SECTION */
+.cta-section {
+  background: var(--sage); text-align: center; padding: 6rem 4rem;
+}
+.cta-section .section-title { color: var(--white); }
+.cta-section .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 2.5rem; }
+.cta-section .btn-primary { background: var(--white); color: var(--sage); }
+.cta-section .btn-primary:hover { background: var(--cream); }
+
+/* FOOTER */
+footer {
+  background: var(--charcoal); color: rgba(255,255,255,0.5);
+  padding: 4rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+}
+.footer-brand h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 400; color: var(--white); margin-bottom: 0.75rem;
+}
+.footer-brand p { font-size: 0.83rem; line-height: 1.7; margin-bottom: 1.5rem; }
+.footer-social { display: flex; gap: 0.75rem; }
+.social-link {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: all 0.2s; cursor: pointer !important;
+}
+.social-link:hover { border-color: var(--sage-light); color: var(--sage-light); }
+footer h4 { color: var(--white); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+footer li { font-size: 0.83rem; }
+footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; cursor: pointer !important; }
+footer a:hover { color: var(--sage-light); }
+.footer-bottom {
+  background: rgba(0,0,0,0.2);
+  padding: 1.25rem 4rem; text-align: center;
+  font-size: 0.78rem; color: rgba(255,255,255,0.3);
+}
+
+/* ══════════════════════════════════
+   BOOKING / REGISTER
+══════════════════════════════════ */
+.page-header {
+  padding: 9rem 4rem 3rem;
+  background: linear-gradient(135deg, var(--warm), var(--sage-pale));
+  text-align: center;
+}
+
+.booking-container { max-width: 960px; margin: 0 auto; padding: 4rem; }
+
+.booking-steps {
+  display: flex; gap: 0; justify-content: center; margin-bottom: 3rem;
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  background: var(--white);
+}
+.step-item {
+  flex: 1; padding: 1.25rem; text-align: center;
+  border-right: 1px solid var(--border); transition: all 0.3s;
+}
+.step-item:last-child { border-right: none; }
+.step-item.active { background: var(--charcoal); }
+.step-num { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--soft); }
+.step-item.active .step-num { color: var(--sage-light); }
+.step-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--soft); margin-top: 0.2rem; }
+.step-item.active .step-label { color: var(--white); }
+.step-item.done { background: var(--sage-pale); }
+.step-item.done .step-num { color: var(--sage); }
+
+/* CALENDAR */
+.calendar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.cal-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem; }
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.cal-month { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; }
+.cal-nav { background: none; border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 50%; cursor: pointer !important; font-size: 0.8rem; transition: all 0.2s; }
+.cal-nav:hover { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+.cal-days-header { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; margin-bottom: 0.5rem; }
+.cal-day-name { font-size: 0.68rem; color: var(--soft); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.4rem; }
+.cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: 0.83rem; border-radius: 50%; cursor: pointer !important;
+  transition: all 0.2s;
+}
+.cal-day:hover:not(.empty):not(.past) { background: var(--sage-pale); color: var(--sage); }
+.cal-day.selected { background: var(--sage); color: var(--white); }
+.cal-day.today { font-weight: 600; color: var(--sage); }
+.cal-day.past { color: var(--border); cursor: default !important; }
+.cal-day.empty { cursor: default !important; }
+.cal-day.has-slots::after { content: '·'; position: absolute; bottom: 3px; font-size: 1rem; color: var(--clay); }
+.cal-day { position: relative; }
+
+.slots-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem; }
+.slots-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; margin-bottom: 1.25rem; }
+.slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.slot-btn {
+  padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px;
+  font-size: 0.8rem; background: none; cursor: pointer !important;
+  transition: all 0.2s; color: var(--charcoal);
+}
+.slot-btn:hover { border-color: var(--sage); color: var(--sage); }
+.slot-btn.selected { background: var(--sage); color: var(--white); border-color: var(--sage); }
+.slot-btn.booked { background: var(--border); color: var(--soft); cursor: default !important; text-decoration: line-through; }
+
+/* FORMS */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mid); font-weight: 500; }
+.form-input, .form-select, .form-textarea {
+  background: var(--white); border: 1px solid var(--border);
+  color: var(--charcoal); padding: 0.85rem 1rem; border-radius: 12px;
+  font-family: 'Jost', sans-serif; font-size: 0.9rem; outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--sage); }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--soft); }
+.form-textarea { resize: vertical; min-height: 100px; }
+select.form-select option { background: var(--white); }
+
+.form-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2rem; margin-bottom: 1.5rem;
+}
+.form-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 400; margin-bottom: 1.5rem;
+  padding-bottom: 1rem; border-bottom: 1px solid var(--border);
+}
+
+/* PAYMENT */
+.payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+.pay-method {
+  border: 2px solid var(--border); border-radius: 12px; padding: 1rem;
+  text-align: center; cursor: pointer !important; transition: all 0.2s;
+}
+.pay-method.selected { border-color: var(--sage); background: var(--sage-pale); }
+.pay-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.pay-name { font-size: 0.78rem; font-weight: 500; }
+
+.card-visual {
+  background: linear-gradient(135deg, var(--charcoal), #444);
+  border-radius: 16px; padding: 1.75rem 2rem; margin-bottom: 1.5rem;
+  color: var(--white); position: relative; overflow: hidden;
+}
+.card-visual::before {
+  content: '';
+  position: absolute; right: -30px; top: -30px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.card-chip { font-size: 1.5rem; margin-bottom: 1rem; }
+.card-number { font-family: 'DM Mono', 'Courier New', monospace; font-size: 1.1rem; letter-spacing: 0.3em; margin-bottom: 1.25rem; }
+.card-footer { display: flex; justify-content: space-between; }
+.card-footer-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+.card-footer-value { font-size: 0.9rem; }
+
+.order-summary {
+  background: var(--warm); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem;
+}
+.order-row { display: flex; justify-content: space-between; padding: 0.5rem 0; font-size: 0.88rem; }
+.order-row.total { font-weight: 600; border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 1rem; font-size: 1rem; }
+
+/* ══════════════════════════════════
+   ADMIN PANEL
+══════════════════════════════════ */
+.admin-login {
+  position: fixed; inset: 0; z-index: 200;
+  background: linear-gradient(135deg, var(--warm), var(--sage-pale));
+  display: flex; align-items: center; justify-content: center;
+  display: none;
+}
+.admin-login.show { display: flex; }
+.login-card {
+  background: var(--white); border-radius: 24px; padding: 3rem;
+  width: 420px; box-shadow: 0 24px 80px rgba(0,0,0,0.1);
+  animation: fadeUp 0.4s ease;
+}
+.login-head { text-align: center; margin-bottom: 2rem; }
+.login-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--charcoal); }
+.login-sub { font-size: 0.83rem; color: var(--soft); margin-top: 0.25rem; }
+.login-btn {
+  width: 100%; background: var(--sage); color: var(--white); border: none;
+  padding: 1rem; border-radius: 12px; font-family: 'Jost', sans-serif;
+  font-size: 0.9rem; font-weight: 500; cursor: pointer !important; margin-top: 1rem;
+  transition: all 0.3s;
+}
+.login-btn:hover { background: var(--clay-dark); }
+.login-back { display: block; text-align: center; margin-top: 1rem; font-size: 0.82rem; color: var(--soft); cursor: pointer !important; background: none; border: none; font-family: 'Jost', sans-serif; }
+
+.admin-wrap {
+  display: grid; grid-template-columns: 260px 1fr; min-height: 100vh;
+}
+
+.admin-sidebar {
+  background: var(--charcoal);
+  padding: 2rem 1.5rem;
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.admin-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; color: var(--white); margin-bottom: 0.25rem;
+}
+.admin-brand-sub { font-size: 0.72rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; text-transform: uppercase; }
+.admin-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 1.5rem 0; }
+
+.sidebar-section-label {
+  font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.25); margin-bottom: 0.75rem;
+}
+.sidebar-nav { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1.5rem; }
+.sidebar-btn {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 1rem; border-radius: 10px;
+  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  background: none; border: none; cursor: pointer !important;
+  width: 100%; text-align: left; transition: all 0.2s;
+}
+.sidebar-btn:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+.sidebar-btn.active { color: var(--white); background: rgba(138,158,130,0.2); }
+.sidebar-btn .sb-icon { font-size: 1rem; }
+.sidebar-exit {
+  margin-top: auto; padding: 0.75rem 1rem; border-radius: 10px;
+  font-size: 0.83rem; color: rgba(255,255,255,0.3);
+  background: none; border: none; cursor: pointer !important;
+  text-align: left; width: 100%; transition: color 0.2s;
+}
+.sidebar-exit:hover { color: var(--rose); }
+
+.admin-main { background: #f7f5f1; overflow-y: auto; }
+.admin-topbar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 1.25rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 10;
+}
+.admin-page-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; }
+.admin-user { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; color: var(--mid); }
+.admin-avatar {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--sage-pale);
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+}
+
+.admin-content { padding: 2.5rem; }
+
+/* METRICS */
+.metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.metric-card {
+  background: var(--white); border-radius: 16px; padding: 1.5rem;
+  border: 1px solid var(--border); transition: all 0.2s;
+}
+.metric-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.metric-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--soft); margin-bottom: 0.5rem; }
+.metric-value { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 0.25rem; }
+.metric-change { font-size: 0.75rem; color: var(--success); }
+.metric-change.neg { color: var(--error); }
+
+/* TABLES */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  text-align: left; padding: 0.875rem 1rem;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--soft); border-bottom: 1px solid var(--border);
+}
+.data-table td { padding: 1rem; font-size: 0.88rem; border-bottom: 1px solid rgba(224,219,210,0.5); vertical-align: middle; }
+.data-table tr:hover td { background: var(--warm); }
+.table-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+
+.status-pill {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.25rem 0.75rem; border-radius: 100px; font-size: 0.72rem; font-weight: 500;
+}
+.status-pill::before { content: '●'; font-size: 0.5rem; }
+.sp-confirmed { background: rgba(122,171,122,0.12); color: #4a8b4a; }
+.sp-pending { background: rgba(201,168,76,0.12); color: #9a7a30; }
+.sp-canceled { background: rgba(196,137,138,0.12); color: #944445; }
+.sp-active { background: rgba(122,171,122,0.12); color: #4a8b4a; }
+.sp-new { background: rgba(138,158,130,0.12); color: var(--sage); }
+
+.action-btn {
+  background: none; border: 1px solid var(--border); color: var(--mid);
+  padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem;
+  cursor: pointer !important; transition: all 0.2s; margin-right: 0.25rem;
+  font-family: 'Jost', sans-serif;
+}
+.action-btn:hover { border-color: var(--charcoal); color: var(--charcoal); }
+.action-btn.danger:hover { border-color: var(--error); color: var(--error); }
+.action-btn.success:hover { border-color: var(--success); color: var(--success); }
+
+/* SECTION HEADER */
+.sec-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;
+}
+.sec-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 400; }
+.sec-btn {
+  background: var(--sage); color: var(--white); border: none;
+  padding: 0.6rem 1.25rem; border-radius: 8px; font-size: 0.8rem;
+  cursor: pointer !important; transition: all 0.2s; font-family: 'Jost', sans-serif;
+}
+.sec-btn:hover { background: var(--clay-dark); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+
+.mini-card {
+  background: var(--white); border-radius: 12px; padding: 1.25rem;
+  border: 1px solid var(--border);
+}
+.mini-card-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--soft); margin-bottom: 0.75rem; }
+
+/* MODAL */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--white); border-radius: 24px; padding: 2.5rem;
+  max-width: 560px; width: 90%; max-height: 85vh; overflow-y: auto;
+  animation: fadeUp 0.25s ease;
+}
+.modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 1.5rem; }
+.modal-footer { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.75rem; }
+.modal-cancel { background: none; border: 1px solid var(--border); color: var(--mid); padding: 0.7rem 1.5rem; border-radius: 10px; cursor: pointer !important; font-family: 'Jost', sans-serif; }
+.modal-save { background: var(--sage); color: var(--white); border: none; padding: 0.7rem 2rem; border-radius: 10px; font-weight: 500; cursor: pointer !important; font-family: 'Jost', sans-serif; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+  background: var(--charcoal); color: var(--white);
+  padding: 1rem 1.75rem; border-radius: 12px;
+  font-size: 0.88rem; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  display: none; animation: slideRight 0.3s ease;
+  border-left: 4px solid var(--sage);
+}
+.toast.show { display: block; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes slideRight {
+  from { transform: translateX(80px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  nav { padding: 1.25rem 2rem; }
+  section { padding: 4rem 2rem; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { height: 50vh; }
+  .services-grid, .pricing-grid, .testimonials-grid, .blog-grid { grid-template-columns: 1fr 1fr; }
+  footer { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
+  .admin-wrap { grid-template-columns: 1fr; }
+  .admin-sidebar { height: auto; position: relative; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ADMIN LOGIN -->
+<div class="admin-login" id="adminLogin">
+  <div class="login-card">
+    <div class="login-head">
+      <div class="login-logo">Thais Thaila</div>
+      <div class="login-sub">Acesso ao Painel Administrativo</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input class="form-input" type="email" placeholder="thais@thaisthailapsi.com.br" id="adminEmail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input class="form-input" type="password" placeholder="••••••••" id="adminPass">
+      </div>
+    </div>
+    <button class="login-btn" onclick="doAdminLogin()">Entrar no Painel</button>
+    <button class="login-back" onclick="closeAdminLogin()">← Voltar ao site</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">Detalhes</div>
+    <div id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="modal-cancel" onclick="closeModal()">Fechar</button>
+      <button class="modal-save" id="modalSave" onclick="saveModal()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════
+     NAV
+════════════════════════ -->
+<nav id="mainNav">
+  <a class="nav-logo" onclick="showPage('home')">Thais <span>Thaila</span></a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="scrollToSection('sobre')">Sobre</button>
+    <button class="nav-link" onclick="scrollToSection('servicos')">Serviços</button>
+    <button class="nav-link" onclick="scrollToSection('precos')">Planos</button>
+    <button class="nav-link" onclick="scrollToSection('blog')">Blog</button>
+    <button class="nav-link" onclick="showPage('booking')">Agendar</button>
+    <button class="nav-cta" onclick="showPage('register')">Sou Paciente</button>
+    <button class="nav-admin-btn" onclick="openAdminLogin()">⚙</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════
+     HOME PAGE
+════════════════════════ -->
+<div class="view active" id="page-home">
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div class="hero-tag">CRP 22/00000 · Psicóloga Clínica</div>
+    <h1>Cuidar da mente é<br><em>cuidar de si</em></h1>
+    <p class="hero-desc">Acompanhamento psicológico individualizado, com escuta empática e abordagem integrativa. Presencialmente em Teresina-PI e online para todo o Brasil.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('booking')">Agendar Consulta</button>
+      <button class="btn-secondary" onclick="scrollToSection('sobre')">Conhecer mais</button>
+    </div>
+    <div class="hero-badge">
+      <span class="badge-stars">★★★★★</span>
+      <div class="badge-text"><strong>+200 pacientes</strong> atendidos com dedicação</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <div class="hero-portrait">🌿</div>
+    </div>
+    <div class="floating-card card1">
+      <div class="fc-label">Próxima sessão</div>
+      <div class="fc-value">Hoje, 14h</div>
+      <div class="fc-sub">Terapia Individual</div>
+    </div>
+    <div class="floating-card card2">
+      <div class="fc-label">Avaliação média</div>
+      <div class="fc-value">5.0 ★</div>
+      <div class="fc-sub">127 avaliações</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-img">🌸</div>
+      <div class="about-accent"></div>
+      <div class="about-quote">
+        <blockquote>"A psicoterapia é uma jornada de autodescoberta e cura."</blockquote>
+        <cite>— Thais Thaila</cite>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">Sobre mim</div>
+      <h2 class="section-title">Uma parceira na sua <em>jornada interior</em></h2>
+      <p class="section-desc">Sou Thais Thaila, psicóloga clínica com mais de 8 anos de experiência em saúde mental. Acredito que cada pessoa carrega em si a capacidade de transformação — meu papel é iluminar esse caminho.</p>
+      <p class="section-desc" style="margin-top:1rem">Trabalho com uma abordagem integrativa, combinando Terapia Cognitivo-Comportamental, Mindfulness e Psicanálise para um atendimento verdadeiramente personalizado.</p>
+      <div class="credentials">
+        <div class="credential"><span class="cred-icon">🎓</span><div class="cred-text"><strong>Graduação em Psicologia</strong>Universidade Federal do Piauí (UFPI), 2016</div></div>
+        <div class="credential"><span class="cred-icon">📚</span><div class="cred-text"><strong>Especialização em TCC</strong>Instituto Brasileiro de TCC, 2018</div></div>
+        <div class="credential"><span class="cred-icon">🧘</span><div class="cred-text"><strong>Formação em Mindfulness</strong>Centro de Meditação, 2020</div></div>
+        <div class="credential"><span class="cred-icon">🏥</span><div class="cred-text"><strong>CRP 22/00000 — Conselho Regional de Psicologia</strong></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="services-section">
+  <div class="section-tag">O que ofereço</div>
+  <h2 class="section-title" style="color:var(--white)">Modalidades de <em style="color:var(--sage-light)">atendimento</em></h2>
+  <p class="section-desc">Cada serviço foi pensado para atender às suas necessidades específicas, com atenção e cuidado em cada etapa.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="sc-icon">🌿</div>
+      <div class="sc-name">Terapia Individual</div>
+      <div class="sc-desc">Sessões individuais para autoconhecimento, resolução de conflitos internos, ansiedade, depressão e desenvolvimento pessoal.</div>
+      <div class="sc-price">R$ 180 <span>/ sessão</span></div>
+      <div class="sc-duration">50 minutos</div>
+      <button class="sc-book-btn" onclick="showPage('booking')">Agendar Sessão →</button>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">💑</div>
+      <div class="sc-name">Terapia de Casal</div>
+      <div class="sc-desc">Mediação e fortalecimento do vínculo afetivo. Comunicação, conflitos, reconexão e crescimento conjunto do casal.</div>
+      <div class="sc-price">R$ 250 <span>/ sessão</span></div>
+      <div class="sc-duration">60 minutos</div>
+      <button class="sc-book-btn" onclick="showPage('booking')">Agendar Sessão →</button>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">🧠</div>
+      <div class="sc-name">Avaliação Psicológica</div>
+      <div class="sc-desc">Avaliação completa com laudos e relatórios para fins clínicos, educacionais, jurídicos ou concursos públicos.</div>
+      <div class="sc-price">R$ 400 <span>/ sessão</span></div>
+      <div class="sc-duration">90 minutos</div>
+      <button class="sc-book-btn" onclick="showPage('booking')">Agendar Sessão →</button>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">🖥️</div>
+      <div class="sc-name">Consulta Online</div>
+      <div class="sc-desc">Atendimento via plataforma segura para todo o Brasil. Mesma qualidade e confidencialidade do atendimento presencial.</div>
+      <div class="sc-price">R$ 160 <span>/ sessão</span></div>
+      <div class="sc-duration">50 minutos</div>
+      <button class="sc-book-btn" onclick="showPage('booking')">Agendar Sessão →</button>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">🧒</div>
+      <div class="sc-name">Psicologia Infantil</div>
+      <div class="sc-desc">Atendimento especializado para crianças de 4 a 12 anos com dificuldades comportamentais, escolares e emocionais.</div>
+      <div class="sc-price">R$ 200 <span>/ sessão</span></div>
+      <div class="sc-duration">45 minutos</div>
+      <button class="sc-book-btn" onclick="showPage('booking')">Agendar Sessão →</button>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon">💼</div>
+      <div class="sc-name">Consultoria Corporativa</div>
+      <div class="sc-desc">Programas de saúde mental para empresas: palestras, workshops, triagem de colaboradores e suporte organizacional.</div>
+      <div class="sc-price">R$ 800 <span>/ hora</span></div>
+      <div class="sc-duration">Personalizado</div>
+      <button class="sc-book-btn" onclick="showPage('booking')">Solicitar Orçamento →</button>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇOS -->
+<section id="precos">
+  <div style="text-align:center; margin-bottom:0">
+    <div class="section-tag" style="justify-content:center">Planos & Pacotes</div>
+    <h2 class="section-title">Invista em você com <em>flexibilidade</em></h2>
+    <p class="section-desc" style="margin:0 auto">Escolha o plano que melhor se adapta à sua rotina e necessidades. Sem fidelidade mínima.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tag">Para começar</div>
+      <div class="pricing-name">Sessão Avulsa</div>
+      <div class="pricing-amount"><sup>R$</sup>180</div>
+      <div class="pricing-period">por sessão individual</div>
+      <ul class="pricing-features">
+        <li>1 sessão de 50 minutos</li>
+        <li>Online ou presencial</li>
+        <li>Agendamento flexível</li>
+        <li>Material de apoio</li>
+      </ul>
+      <button class="pricing-cta" onclick="showPage('booking')">Agendar Agora</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-tag">Mais escolhido ✦</div>
+      <div class="pricing-name">Pacote Mensal</div>
+      <div class="pricing-amount" style="color:var(--sage-light)"><sup style="color:var(--sage-light)">R$</sup>620</div>
+      <div class="pricing-period">4 sessões por mês</div>
+      <ul class="pricing-features">
+        <li>4 sessões de 50 minutos</li>
+        <li>Online + presencial</li>
+        <li>Economia de R$ 100</li>
+        <li>Acesso a grupos de apoio</li>
+        <li>Suporte por WhatsApp</li>
+        <li>Material exclusivo</li>
+      </ul>
+      <button class="pricing-cta" onclick="showPage('register')">Assinar Plano</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tag">Compromisso</div>
+      <div class="pricing-name">Plano Trimestral</div>
+      <div class="pricing-amount"><sup>R$</sup>1.680</div>
+      <div class="pricing-period">12 sessões / 3 meses</div>
+      <ul class="pricing-features">
+        <li>12 sessões de 50 minutos</li>
+        <li>Economia de R$ 480</li>
+        <li>Avaliação inicial gratuita</li>
+        <li>Relatório de progresso</li>
+        <li>Suporte prioritário</li>
+        <li>Acesso a workshops</li>
+      </ul>
+      <button class="pricing-cta" onclick="showPage('register')">Escolher Plano</button>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials-section">
+  <div class="section-tag">Depoimentos</div>
+  <h2 class="section-title">O que dizem <em>sobre mim</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"A Thais mudou a minha relação comigo mesma. Aprendi a me escutar e a colocar limites saudáveis. Recomendo de coração."</p>
+      <div class="test-author"><div class="test-avatar">👩</div><div><div class="test-name">Mariana S.</div><div class="test-role">Paciente há 1 ano</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Depois de anos sofrendo com ansiedade, finalmente encontrei um espaço seguro para falar e me curar. A terapia online funcionou perfeitamente."</p>
+      <div class="test-author"><div class="test-avatar">👨</div><div><div class="test-name">Rafael M.</div><div class="test-role">Paciente há 8 meses</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"A terapia de casal salvou nosso relacionamento. A Thais nos deu ferramentas reais para nos comunicarmos melhor. Somos outra família."</p>
+      <div class="test-author"><div class="test-avatar">👫</div><div><div class="test-name">Camila & André</div><div class="test-role">Terapia de casal, 6 meses</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-tag">Blog & Artigos</div>
+  <h2 class="section-title">Reflexões sobre <em>saúde mental</em></h2>
+  <div class="blog-grid">
+    <div class="blog-card" onclick="showToast('Artigo em breve disponível!')">
+      <div class="blog-img" style="background:linear-gradient(135deg,var(--sage-pale),#dde8d8)">🌿</div>
+      <div class="blog-body">
+        <div class="blog-cat">Ansiedade</div>
+        <div class="blog-title">5 técnicas de respiração para momentos de crise</div>
+        <div class="blog-excerpt">Aprenda práticas simples e eficazes para acalmar o sistema nervoso em situações de estresse agudo.</div>
+        <div class="blog-meta"><span>12 Mai 2025</span><span>6 min de leitura</span></div>
+      </div>
+    </div>
+    <div class="blog-card" onclick="showToast('Artigo em breve disponível!')">
+      <div class="blog-img" style="background:linear-gradient(135deg,var(--warm),#f0e6d3)">☀️</div>
+      <div class="blog-body">
+        <div class="blog-cat">Autoconhecimento</div>
+        <div class="blog-title">Por que os limites saudáveis são um ato de amor</div>
+        <div class="blog-excerpt">Entenda como estabelecer fronteiras emocionais melhora suas relações e protege sua saúde mental.</div>
+        <div class="blog-meta"><span>03 Mai 2025</span><span>8 min de leitura</span></div>
+      </div>
+    </div>
+    <div class="blog-card" onclick="showToast('Artigo em breve disponível!')">
+      <div class="blog-img" style="background:linear-gradient(135deg,#eee0f0,#f5e8f8)">🌙</div>
+      <div class="blog-body">
+        <div class="blog-cat">Bem-estar</div>
+        <div class="blog-title">Sono e saúde mental: a conexão que você precisa entender</div>
+        <div class="blog-excerpt">Descubra como a qualidade do sono impacta diretamente o seu humor, cognição e saúde emocional.</div>
+        <div class="blog-meta"><span>25 Abr 2025</span><span>5 min de leitura</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-tag" style="justify-content:center;color:rgba(255,255,255,0.7)">Primeiro passo</div>
+  <h2 class="section-title">Pronta para começar<br>sua <em style="color:rgba(255,255,255,0.7)">transformação</em>?</h2>
+  <p class="section-desc">A primeira sessão é um espaço seguro para nos conhecermos. Sem compromisso, sem julgamento. Só você e o cuidado que merece.</p>
+  <button class="btn-primary" onclick="showPage('booking')">Agendar Primeira Sessão →</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <h3>Thais Thaila</h3>
+    <p>Psicóloga clínica com abordagem integrativa. Atendimento presencial em Teresina-PI e online para todo o Brasil.</p>
+    <div class="footer-social">
+      <div class="social-link">📷</div>
+      <div class="social-link">💼</div>
+      <div class="social-link">📱</div>
+    </div>
+  </div>
+  <div>
+    <h4>Navegação</h4>
+    <ul>
+      <li><a onclick="scrollToSection('sobre')">Sobre mim</a></li>
+      <li><a onclick="scrollToSection('servicos')">Serviços</a></li>
+      <li><a onclick="scrollToSection('precos')">Planos</a></li>
+      <li><a onclick="scrollToSection('blog')">Blog</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Pacientes</h4>
+    <ul>
+      <li><a onclick="showPage('booking')">Agendar consulta</a></li>
+      <li><a onclick="showPage('register')">Cadastrar-se</a></li>
+      <li><a>Área do paciente</a></li>
+      <li><a>FAQ</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contato</h4>
+    <ul>
+      <li><a>📞 (86) 9 9999-9999</a></li>
+      <li><a>📧 thais@thaisthailapsi.com.br</a></li>
+      <li><a>📍 Teresina, PI</a></li>
+      <li><a>⏰ Seg–Sex, 8h–18h</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Thais Thaila Psicologia — CRP 22/00000 · Todos os direitos reservados</div>
+
+</div><!-- /page-home -->
+
+<!-- ════════════════════════
+     BOOKING PAGE
+════════════════════════ -->
+<div class="view" id="page-booking">
+  <div class="page-header">
+    <div class="section-tag" style="justify-content:center">Agendamento Online</div>
+    <h1 class="section-title">Agendar <em>consulta</em></h1>
+    <p class="section-desc" style="margin:0 auto">Escolha o serviço, data e horário de preferência. A confirmação chega por e-mail em até 2 horas.</p>
+  </div>
+  <div class="booking-container">
+    <div class="booking-steps">
+      <div class="step-item active" id="bstep1"><div class="step-num">01</div><div class="step-label">Serviço</div></div>
+      <div class="step-item" id="bstep2"><div class="step-num">02</div><div class="step-label">Data & Hora</div></div>
+      <div class="step-item" id="bstep3"><div class="step-num">03</div><div class="step-label">Seus dados</div></div>
+      <div class="step-item" id="bstep4"><div class="step-num">04</div><div class="step-label">Pagamento</div></div>
+    </div>
+
+    <!-- STEP 1: SERVICE -->
+    <div id="bk-step1">
+      <div class="form-card">
+        <div class="form-card-title">Qual serviço você precisa?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem" id="serviceOptions">
+          <div class="pay-method" onclick="selectService(this,'Terapia Individual','R$ 180','50min')"><div class="pay-icon">🌿</div><div class="pay-name">Terapia Individual</div><div style="font-size:0.75rem;color:var(--soft)">R$ 180 · 50min</div></div>
+          <div class="pay-method" onclick="selectService(this,'Terapia de Casal','R$ 250','60min')"><div class="pay-icon">💑</div><div class="pay-name">Terapia de Casal</div><div style="font-size:0.75rem;color:var(--soft)">R$ 250 · 60min</div></div>
+          <div class="pay-method" onclick="selectService(this,'Avaliação Psicológica','R$ 400','90min')"><div class="pay-icon">🧠</div><div class="pay-name">Avaliação Psicológica</div><div style="font-size:0.75rem;color:var(--soft)">R$ 400 · 90min</div></div>
+          <div class="pay-method" onclick="selectService(this,'Consulta Online','R$ 160','50min')"><div class="pay-icon">🖥️</div><div class="pay-name">Consulta Online</div><div style="font-size:0.75rem;color:var(--soft)">R$ 160 · 50min</div></div>
+          <div class="pay-method" onclick="selectService(this,'Psicologia Infantil','R$ 200','45min')"><div class="pay-icon">🧒</div><div class="pay-name">Psicologia Infantil</div><div style="font-size:0.75rem;color:var(--soft)">R$ 200 · 45min</div></div>
+          <div class="pay-method" onclick="selectService(this,'Consultoria Corporativa','R$ 800','60min')"><div class="pay-icon">💼</div><div class="pay-name">Consultoria</div><div style="font-size:0.75rem;color:var(--soft)">R$ 800 · 60min</div></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button class="btn-primary" onclick="goBookingStep(2)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: DATE/TIME -->
+    <div id="bk-step2" style="display:none">
+      <div class="calendar-grid">
+        <div class="cal-wrap">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+            <div class="cal-month" id="calMonthLabel"></div>
+            <button class="cal-nav" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="cal-days-header">
+            <div class="cal-day-name">D</div><div class="cal-day-name">S</div>
+            <div class="cal-day-name">T</div><div class="cal-day-name">Q</div>
+            <div class="cal-day-name">Q</div><div class="cal-day-name">S</div>
+            <div class="cal-day-name">S</div>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+        </div>
+        <div class="slots-wrap">
+          <div class="slots-title">Horários disponíveis</div>
+          <div id="slotsGrid" class="slots-grid">
+            <div style="color:var(--soft);font-size:0.85rem;grid-column:1/-1">Selecione uma data no calendário</div>
+          </div>
+          <div id="selectedDateLabel" style="margin-top:1rem;font-size:0.8rem;color:var(--sage)"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:1.5rem">
+        <button class="btn-secondary" onclick="goBookingStep(1)">← Voltar</button>
+        <button class="btn-primary" onclick="goBookingStep(3)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: PATIENT INFO -->
+    <div id="bk-step3" style="display:none">
+      <div class="form-card">
+        <div class="form-card-title">Seus dados pessoais</div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Nome completo</label><input class="form-input" id="bkName" placeholder="Seu nome completo"></div>
+          <div class="form-group"><label class="form-label">CPF</label><input class="form-input" id="bkCpf" placeholder="000.000.000-00"></div>
+          <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" id="bkEmail" type="email" placeholder="seu@email.com"></div>
+          <div class="form-group"><label class="form-label">WhatsApp</label><input class="form-input" id="bkPhone" placeholder="(86) 9 0000-0000"></div>
+          <div class="form-group"><label class="form-label">Data de nascimento</label><input class="form-input" id="bkBirth" type="date"></div>
+          <div class="form-group"><label class="form-label">Como nos encontrou?</label>
+            <select class="form-select" id="bkHow">
+              <option>Instagram</option><option>Indicação</option><option>Google</option><option>Facebook</option><option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group full"><label class="form-label">Motivo da consulta (opcional)</label><textarea class="form-textarea" id="bkReason" placeholder="Conte um pouco sobre o que te trouxe até aqui..."></textarea></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <button class="btn-secondary" onclick="goBookingStep(2)">← Voltar</button>
+        <button class="btn-primary" onclick="goBookingStep(4)">Próximo →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: PAYMENT -->
+    <div id="bk-step4" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:2rem">
+        <div>
+          <div class="form-card">
+            <div class="form-card-title">Forma de pagamento</div>
+            <div class="payment-methods">
+              <div class="pay-method selected" onclick="selectPay(this,'card')"><div class="pay-icon">💳</div><div class="pay-name">Cartão</div></div>
+              <div class="pay-method" onclick="selectPay(this,'pix')"><div class="pay-icon">⚡</div><div class="pay-name">PIX</div></div>
+              <div class="pay-method" onclick="selectPay(this,'boleto')"><div class="pay-icon">📄</div><div class="pay-name">Boleto</div></div>
+            </div>
+            <div id="payCard">
+              <div class="card-visual">
+                <div class="card-chip">▣</div>
+                <div class="card-number" id="cvNum">•••• •••• •••• ••••</div>
+                <div class="card-footer">
+                  <div><div class="card-footer-label">Titular</div><div class="card-footer-value" id="cvName">SEU NOME</div></div>
+                  <div><div class="card-footer-label">Validade</div><div class="card-footer-value" id="cvExp">MM/AA</div></div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group full"><label class="form-label">Número do cartão</label><input class="form-input" id="ccNum" placeholder="0000 0000 0000 0000" oninput="updateCard('num',this.value)" maxlength="19"></div>
+                <div class="form-group full"><label class="form-label">Nome no cartão</label><input class="form-input" id="ccName" placeholder="NOME COMPLETO" oninput="updateCard('name',this.value)"></div>
+                <div class="form-group"><label class="form-label">Validade</label><input class="form-input" id="ccExp" placeholder="MM/AA" maxlength="5" oninput="updateCard('exp',this.value)"></div>
+                <div class="form-group"><label class="form-label">CVV</label><input class="form-input" placeholder="•••" maxlength="3"></div>
+              </div>
+            </div>
+            <div id="payPix" style="display:none;text-align:center;padding:2rem">
+              <div style="font-size:4rem;margin-bottom:1rem">⚡</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:0.5rem">PIX gerado após confirmação</div>
+              <div style="font-size:0.83rem;color:var(--mid)">Chave PIX: thais@thaisthailapsi.com.br</div>
+            </div>
+            <div id="payBoleto" style="display:none;text-align:center;padding:2rem">
+              <div style="font-size:4rem;margin-bottom:1rem">📄</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:0.5rem">Boleto gerado após confirmação</div>
+              <div style="font-size:0.83rem;color:var(--mid)">Vencimento em 3 dias úteis</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="form-card">
+            <div class="form-card-title">Resumo do agendamento</div>
+            <div class="order-summary">
+              <div class="order-row"><span style="color:var(--mid)">Serviço</span><span id="sumService">—</span></div>
+              <div class="order-row"><span style="color:var(--mid)">Data</span><span id="sumDate">—</span></div>
+              <div class="order-row"><span style="color:var(--mid)">Horário</span><span id="sumTime">—</span></div>
+              <div class="order-row"><span style="color:var(--mid)">Duração</span><span id="sumDur">—</span></div>
+              <div class="order-row total"><span>Total</span><span id="sumPrice">—</span></div>
+            </div>
+            <button class="btn-primary" style="width:100%;text-align:center" onclick="confirmBooking()">Confirmar e Pagar →</button>
+            <p style="font-size:0.73rem;color:var(--soft);text-align:center;margin-top:0.75rem">🔒 Pagamento 100% seguro e criptografado</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1rem">
+        <button class="btn-secondary" onclick="goBookingStep(3)">← Voltar</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-booking -->
+
+<!-- ════════════════════════
+     REGISTER PAGE
+════════════════════════ -->
+<div class="view" id="page-register">
+  <div class="page-header">
+    <div class="section-tag" style="justify-content:center">Novo Paciente</div>
+    <h1 class="section-title">Cadastro de <em>paciente</em></h1>
+    <p class="section-desc" style="margin:0 auto">Crie seu perfil para acessar seu histórico, agendamentos e comunicação segura com a psicóloga.</p>
+  </div>
+  <div class="booking-container">
+    <div class="form-card">
+      <div class="form-card-title">📋 Dados pessoais</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Nome completo</label><input class="form-input" id="regName" placeholder="Seu nome completo"></div>
+        <div class="form-group"><label class="form-label">CPF</label><input class="form-input" id="regCpf" placeholder="000.000.000-00"></div>
+        <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" id="regEmail" type="email" placeholder="seu@email.com"></div>
+        <div class="form-group"><label class="form-label">WhatsApp</label><input class="form-input" id="regPhone" placeholder="(86) 9 0000-0000"></div>
+        <div class="form-group"><label class="form-label">Data de nascimento</label><input class="form-input" id="regBirth" type="date"></div>
+        <div class="form-group"><label class="form-label">Gênero</label>
+          <select class="form-select" id="regGender"><option>Feminino</option><option>Masculino</option><option>Não binário</option><option>Prefiro não informar</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Estado civil</label>
+          <select class="form-select"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Profissão</label><input class="form-input" placeholder="Sua profissão"></div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-card-title">🧠 Informações clínicas</div>
+      <div class="form-grid">
+        <div class="form-group full"><label class="form-label">Motivo da busca por atendimento</label><textarea class="form-textarea" id="regReason" placeholder="Descreva brevemente o que te motivou a buscar atendimento psicológico..."></textarea></div>
+        <div class="form-group"><label class="form-label">Já fez terapia antes?</label>
+          <select class="form-select"><option>Não, é minha primeira vez</option><option>Sim, há menos de 1 ano</option><option>Sim, há mais de 1 ano</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Modalidade preferida</label>
+          <select class="form-select"><option>Presencial</option><option>Online</option><option>Sem preferência</option></select>
+        </div>
+        <div class="form-group full"><label class="form-label">Uso de medicação psiquiátrica (opcional)</label><input class="form-input" placeholder="Nome do medicamento e dosagem, se houver"></div>
+        <div class="form-group full"><label class="form-label">Alergias ou condições de saúde relevantes</label><textarea class="form-textarea" style="min-height:70px" placeholder="Informe qualquer condição de saúde relevante..."></textarea></div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-card-title">🔐 Criar senha de acesso</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Senha</label><input class="form-input" type="password" placeholder="Mínimo 8 caracteres"></div>
+        <div class="form-group"><label class="form-label">Confirmar senha</label><input class="form-input" type="password" placeholder="Repita a senha"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem">
+      <input type="checkbox" id="regTerms" style="width:18px;height:18px;accent-color:var(--sage)">
+      <label for="regTerms" style="font-size:0.85rem;color:var(--mid)">Aceito os <a style="color:var(--sage);cursor:pointer">Termos de Uso</a> e a <a style="color:var(--sage);cursor:pointer">Política de Privacidade</a></label>
+    </div>
+    <div style="display:flex;gap:1rem;justify-content:space-between">
+      <button class="btn-secondary" onclick="showPage('home')">← Voltar</button>
+      <button class="btn-primary" onclick="doRegister()">Criar Meu Perfil →</button>
+    </div>
+  </div>
+</div><!-- /page-register -->
+
+<!-- ════════════════════════
+     ADMIN PAGE
+════════════════════════ -->
+<div class="view" id="page-admin">
+  <div class="admin-wrap">
+    <div class="admin-sidebar">
+      <div class="admin-brand">Thais Thaila</div>
+      <div class="admin-brand-sub">Painel Administrativo</div>
+      <div class="admin-divider"></div>
+      <div class="sidebar-section-label">Principal</div>
+      <ul class="sidebar-nav">
+        <li><button class="sidebar-btn active" onclick="showAdminTab('dashboard',this)"><span class="sb-icon">📊</span> Dashboard</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminTab('agenda',this)"><span class="sb-icon">📅</span> Agenda</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminTab('patients',this)"><span class="sb-icon">👥</span> Pacientes</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminTab('sessions',this)"><span class="sb-icon">🗂️</span> Sessões</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminTab('finance',this)"><span class="sb-icon">💰</span> Financeiro</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminTab('blog',this)"><span class="sb-icon">✍️</span> Blog</button></li>
+      </ul>
+      <div class="admin-divider"></div>
+      <div class="sidebar-section-label">Config</div>
+      <ul class="sidebar-nav">
+        <li><button class="sidebar-btn" onclick="showAdminTab('settings',this)"><span class="sb-icon">⚙️</span> Configurações</button></li>
+      </ul>
+      <button class="sidebar-exit" onclick="exitAdmin()">← Sair do painel</button>
+    </div>
+    <div class="admin-main">
+      <div class="admin-topbar">
+        <div class="admin-page-title" id="adminPageTitle">Dashboard</div>
+        <div class="admin-user"><div class="admin-avatar">🌸</div><div><div style="font-weight:500;font-size:0.88rem">Thais Thaila</div><div style="font-size:0.72rem;color:var(--soft)">Administradora</div></div></div>
+      </div>
+      <div class="admin-content" id="adminContent"></div>
+    </div>
+  </div>
+</div><!-- /page-admin -->
+
+<script>
+// ══════════════════════════════════
+//  DATA
+// ══════════════════════════════════
+let patients = [
+  { id:1, name:'Mariana Silva', email:'mariana@email.com', phone:'(86)9.9111-1111', birth:'1990-04-12', gender:'Feminino', status:'active', plan:'Mensal', sessions:12, next:'20/05/2025 14h', reason:'Ansiedade', since:'Jan 2024' },
+  { id:2, name:'Rafael Moura', email:'rafael@email.com', phone:'(86)9.9222-2222', birth:'1988-09-03', gender:'Masculino', status:'active', plan:'Avulsa', sessions:8, next:'21/05/2025 10h', reason:'Depressão', since:'Set 2024' },
+  { id:3, name:'Camila & André', email:'camila@email.com', phone:'(86)9.9333-3333', birth:'1995-01-20', gender:'Feminino', status:'active', plan:'Trimestral', sessions:24, next:'22/05/2025 16h', reason:'Terapia casal', since:'Nov 2023' },
+  { id:4, name:'Luciana Paz', email:'luci@email.com', phone:'(86)9.9444-4444', birth:'2000-07-15', gender:'Feminino', status:'paused', plan:'Mensal', sessions:4, next:'—', reason:'Autoconhecimento', since:'Fev 2025' },
+  { id:5, name:'Pedro Henrique', email:'pedro@email.com', phone:'(86)9.9555-5555', birth:'1992-11-28', gender:'Masculino', status:'new', plan:'Avulsa', sessions:1, next:'23/05/2025 11h', reason:'Estresse', since:'Mai 2025' },
+];
+
+let appointments = [
+  { id:1, patient:'Mariana Silva', service:'Terapia Individual', date:'20/05/2025', time:'14:00', status:'confirmed', value:'R$ 620', type:'Presencial' },
+  { id:2, patient:'Rafael Moura', service:'Terapia Individual', date:'21/05/2025', time:'10:00', status:'confirmed', value:'R$ 180', type:'Online' },
+  { id:3, patient:'Camila & André', service:'Terapia de Casal', date:'22/05/2025', time:'16:00', status:'pending', value:'R$ 250', type:'Presencial' },
+  { id:4, patient:'Pedro Henrique', service:'Consulta Online', date:'23/05/2025', time:'11:00', status:'confirmed', value:'R$ 160', type:'Online' },
+  { id:5, patient:'Beatriz Lima', service:'Avaliação Psicológica', date:'24/05/2025', time:'09:00', status:'pending', value:'R$ 400', type:'Presencial' },
+];
+
+let blogPosts = [
+  { id:1, title:'5 técnicas de respiração para momentos de crise', category:'Ansiedade', status:'published', date:'12/05/2025', views:342 },
+  { id:2, title:'Por que os limites saudáveis são um ato de amor', category:'Autoconhecimento', status:'published', date:'03/05/2025', views:518 },
+  { id:3, title:'Sono e saúde mental: a conexão que você precisa entender', category:'Bem-estar', status:'published', date:'25/04/2025', views:289 },
+  { id:4, title:'Como lidar com luto e perdas ao longo da vida', category:'Emoções', status:'draft', date:'—', views:0 },
+];
+
+let adminAuth = false;
+let currentBooking = { service: '', price: '', duration: '', date: '', time: '' };
+let calDate = new Date();
+let selectedCalDay = null;
+let payMethod = 'card';
+let nextPatientId = 6;
+
+// ══════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════
+function showPage(p) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  window.scrollTo(0, 0);
+  if (p === 'booking') initCalendar();
+  if (p === 'admin') { if (!adminAuth) { openAdminLogin(); return; } renderAdmin('dashboard'); }
+}
+
+function scrollToSection(id) {
+  showPage('home');
+  setTimeout(() => { const el = document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }, 100);
+}
+
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ══════════════════════════════════
+//  BOOKING
+// ══════════════════════════════════
+function selectService(el, name, price, dur) {
+  document.querySelectorAll('#serviceOptions .pay-method').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  currentBooking.service = name;
+  currentBooking.price = price;
+  currentBooking.duration = dur;
+}
+
+function goBookingStep(step) {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('bk-step' + i);
+    if (el) el.style.display = i === step ? 'block' : 'none';
+    const stel = document.getElementById('bstep' + i);
+    if (stel) {
+      stel.classList.remove('active', 'done');
+      if (i < step) stel.classList.add('done');
+      if (i === step) stel.classList.add('active');
+    }
+  }
+  if (step === 4) {
+    document.getElementById('sumService').textContent = currentBooking.service || '—';
+    document.getElementById('sumDate').textContent = currentBooking.date || '—';
+    document.getElementById('sumTime').textContent = currentBooking.time || '—';
+    document.getElementById('sumDur').textContent = currentBooking.duration || '—';
+    document.getElementById('sumPrice').textContent = currentBooking.price || '—';
+  }
+}
+
+// CALENDAR
+function initCalendar() { renderCalendar(); }
+
+function renderCalendar() {
+  const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('calMonthLabel').textContent = months[calDate.getMonth()] + ' ' + calDate.getFullYear();
+  const first = new Date(calDate.getFullYear(), calDate.getMonth(), 1).getDay();
+  const days = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 0).getDate();
+  const today = new Date();
+  let html = '';
+  for (let i = 0; i < first; i++) html += '<div class="cal-day empty"></div>';
+  for (let d = 1; d <= days; d++) {
+    const dt = new Date(calDate.getFullYear(), calDate.getMonth(), d);
+    const isPast = dt < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const isToday = dt.toDateString() === today.toDateString();
+    const isSel = selectedCalDay === d && calDate.getMonth() === new Date(currentBooking.date || '').getMonth();
+    const isWeekend = dt.getDay() === 0 || dt.getDay() === 6;
+    const hasSlot = !isPast && !isWeekend;
+    let cls = 'cal-day';
+    if (isPast || isWeekend) cls += ' past';
+    if (isToday) cls += ' today';
+    if (isSel) cls += ' selected';
+    if (hasSlot && !isPast) cls += ' has-slots';
+    html += `<div class="${cls}" onclick="${isPast||isWeekend?'':'selectDay('+d+')'}">${d}</div>`;
+  }
+  document.getElementById('calDays').innerHTML = html;
+}
+
+function changeMonth(dir) { calDate.setMonth(calDate.getMonth() + dir); renderCalendar(); }
+
+function selectDay(d) {
+  selectedCalDay = d;
+  const months = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  const dateStr = d + ' ' + months[calDate.getMonth()] + ' ' + calDate.getFullYear();
+  currentBooking.date = dateStr;
+  renderCalendar();
+  const slots = ['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
+  const booked = ['09:00','15:00'];
+  document.getElementById('slotsGrid').innerHTML = slots.map(s => {
+    const b = booked.includes(s);
+    return `<button class="slot-btn${b?' booked':''}" onclick="${b?'':'selectSlot(this,\''+s+'\')'}">
+      ${s}${b?' <small>Ocupado</small>':''}
+    </button>`;
+  }).join('');
+  document.getElementById('selectedDateLabel').textContent = '📅 ' + dateStr + ' selecionado';
+}
+
+function selectSlot(el, time) {
+  document.querySelectorAll('.slot-btn:not(.booked)').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  currentBooking.time = time;
+}
+
+function selectPay(el, method) {
+  document.querySelectorAll('.payment-methods .pay-method').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  payMethod = method;
+  document.getElementById('payCard').style.display = method === 'card' ? 'block' : 'none';
+  document.getElementById('payPix').style.display = method === 'pix' ? 'block' : 'none';
+  document.getElementById('payBoleto').style.display = method === 'boleto' ? 'block' : 'none';
+}
+
+function updateCard(field, val) {
+  if (field === 'num') {
+    let v = val.replace(/\D/g,'').substring(0,16);
+    v = v.replace(/(.{4})/g,'$1 ').trim();
+    document.getElementById('cvNum').textContent = v || '•••• •••• •••• ••••';
+  }
+  if (field === 'name') document.getElementById('cvName').textContent = val.toUpperCase() || 'SEU NOME';
+  if (field === 'exp') document.getElementById('cvExp').textContent = val || 'MM/AA';
+}
+
+function confirmBooking() {
+  const name = document.getElementById('bkName').value;
+  if (!name) { showToast('⚠ Preencha seus dados antes de confirmar'); return; }
+  if (!currentBooking.service) { showToast('⚠ Selecione um serviço'); return; }
+  // Add to patients
+  const newP = { id: nextPatientId++, name, email: document.getElementById('bkEmail').value, phone: document.getElementById('bkPhone').value, birth:'—', gender:'—', status:'new', plan:'Avulsa', sessions:1, next: (currentBooking.date||'—') + ' ' + (currentBooking.time||''), reason: document.getElementById('bkReason').value||'—', since:'Mai 2025' };
+  patients.push(newP);
+  appointments.push({ id: appointments.length+1, patient: name, service: currentBooking.service, date: currentBooking.date||'—', time: currentBooking.time||'—', status:'pending', value: currentBooking.price||'—', type:'Online' });
+  showToast('✓ Agendamento confirmado! Verifique seu e-mail.');
+  setTimeout(() => showPage('home'), 1500);
+}
+
+// ══════════════════════════════════
+//  REGISTER
+// ══════════════════════════════════
+function doRegister() {
+  const name = document.getElementById('regName').value;
+  const email = document.getElementById('regEmail').value;
+  if (!name || !email) { showToast('⚠ Preencha nome e e-mail'); return; }
+  if (!document.getElementById('regTerms').checked) { showToast('⚠ Aceite os termos para continuar'); return; }
+  patients.push({ id: nextPatientId++, name, email, phone: document.getElementById('regPhone').value, birth: document.getElementById('regBirth').value||'—', gender: document.getElementById('regGender').value, status:'new', plan:'—', sessions:0, next:'—', reason: document.getElementById('regReason').value||'—', since:'Mai 2025' });
+  showToast('✓ Cadastro realizado com sucesso!');
+  setTimeout(() => showPage('home'), 1200);
+}
+
+// ══════════════════════════════════
+//  ADMIN
+// ══════════════════════════════════
+function openAdminLogin() { document.getElementById('adminLogin').classList.add('show'); }
+function closeAdminLogin() { document.getElementById('adminLogin').classList.remove('show'); }
+
+function doAdminLogin() {
+  const e = document.getElementById('adminEmail').value;
+  const p = document.getElementById('adminPass').value;
+  if (!e || !p) { showToast('⚠ Preencha os campos'); return; }
+  adminAuth = true;
+  closeAdminLogin();
+  showPage('admin');
+  renderAdmin('dashboard');
+}
+
+function exitAdmin() { showPage('home'); }
+
+function showAdminTab(tab, btn) {
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const titles = { dashboard:'Dashboard', agenda:'Agenda & Consultas', patients:'Pacientes', sessions:'Sessões Clínicas', finance:'Financeiro', blog:'Gerenciar Blog', settings:'Configurações' };
+  document.getElementById('adminPageTitle').textContent = titles[tab] || tab;
+  renderAdmin(tab);
+}
+
+function renderAdmin(tab) {
+  const c = document.getElementById('adminContent');
+  if (tab === 'dashboard') c.innerHTML = renderDashboard();
+  else if (tab === 'agenda') c.innerHTML = renderAgenda();
+  else if (tab === 'patients') c.innerHTML = renderPatients();
+  else if (tab === 'sessions') c.innerHTML = renderSessions();
+  else if (tab === 'finance') c.innerHTML = renderFinance();
+  else if (tab === 'blog') c.innerHTML = renderBlog();
+  else if (tab === 'settings') c.innerHTML = renderSettings();
+}
+
+function renderDashboard() {
+  return `
+  <div class="metrics-grid">
+    <div class="metric-card"><div class="metric-label">Pacientes Ativos</div><div class="metric-value">${patients.filter(p=>p.status==='active').length}</div><div class="metric-change">↑ +3 este mês</div></div>
+    <div class="metric-card"><div class="metric-label">Sessões em Maio</div><div class="metric-value">38</div><div class="metric-change">↑ +12% vs abril</div></div>
+    <div class="metric-card"><div class="metric-label">Receita do Mês</div><div class="metric-value" style="font-size:1.5rem">R$ 6.840</div><div class="metric-change">↑ +8%</div></div>
+    <div class="metric-card"><div class="metric-label">Taxa de Retorno</div><div class="metric-value">94%</div><div class="metric-change">↑ +2%</div></div>
+  </div>
+  <div class="two-col" style="margin-bottom:1.5rem">
+    <div>
+      <div class="sec-header"><div class="sec-title">Próximas Consultas</div><button class="sec-btn" onclick="showAdminTab('agenda',null)">Ver todas</button></div>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Paciente</th><th>Serviço</th><th>Data</th><th>Status</th></tr></thead>
+        <tbody>${appointments.slice(0,4).map(a=>`<tr>
+          <td style="font-weight:500">${a.patient}</td>
+          <td style="font-size:0.82rem;color:var(--mid)">${a.service}</td>
+          <td style="font-family:monospace;font-size:0.82rem">${a.date} ${a.time}</td>
+          <td><span class="status-pill sp-${a.status}">${{confirmed:'Confirmado',pending:'Pendente',canceled:'Cancelado'}[a.status]}</span></td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="sec-header"><div class="sec-title">Novos Pacientes</div></div>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Nome</th><th>Plano</th><th>Status</th></tr></thead>
+        <tbody>${patients.slice(-4).reverse().map(p=>`<tr>
+          <td><div style="font-weight:500;font-size:0.88rem">${p.name}</div><div style="font-size:0.75rem;color:var(--soft)">${p.since}</div></td>
+          <td style="font-size:0.82rem">${p.plan}</td>
+          <td><span class="status-pill sp-${p.status}">${{active:'Ativo',new:'Novo',paused:'Pausado'}[p.status]}</span></td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="three-col">
+    <div class="mini-card"><div class="mini-card-title">Distribuição de Serviços</div>
+      ${[['Terapia Individual','60%'],['Consulta Online','20%'],['Casal','12%'],['Outros','8%']].map(([k,v])=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+        <span style="font-size:0.83rem">${k}</span>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <div style="width:80px;height:6px;background:var(--border);border-radius:3px;overflow:hidden">
+            <div style="width:${v};height:100%;background:var(--sage);border-radius:3px"></div>
+          </div>
+          <span style="font-size:0.75rem;color:var(--soft)">${v}</span>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="mini-card"><div class="mini-card-title">Receita por Semana</div>
+      ${[['Sem 1','R$ 1.440'],['Sem 2','R$ 1.800'],['Sem 3','R$ 2.160'],['Sem 4','R$ 1.440']].map(([k,v])=>`
+      <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.85rem">
+        <span style="color:var(--mid)">${k}</span><span style="font-weight:500">${v}</span>
+      </div>`).join('')}
+    </div>
+    <div class="mini-card"><div class="mini-card-title">Lembretes</div>
+      ${['Laudo pendente: Beatriz Lima','Confirmar sessão: Rafael - Qua 10h','Pagamento atrasado: 1 paciente','Renovar certificado CFP — Jun'].map(r=>`
+      <div style="display:flex;gap:0.5rem;align-items:flex-start;padding:0.5rem 0;border-bottom:1px solid var(--border)">
+        <span style="color:var(--clay);flex-shrink:0">⚠</span>
+        <span style="font-size:0.8rem;color:var(--mid)">${r}</span>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderAgenda() {
+  return `
+  <div class="sec-header">
+    <div class="sec-title">Todas as Consultas</div>
+    <button class="sec-btn" onclick="openNewAppointment()">+ Nova Consulta</button>
+  </div>
+  <div style="display:flex;gap:0.5rem;margin-bottom:1.25rem;flex-wrap:wrap">
+    ${['Todas','Confirmado','Pendente','Cancelado'].map(f=>`<button class="action-btn" onclick="filterAppointments('${f}')">${f}</button>`).join('')}
+  </div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>#</th><th>Paciente</th><th>Serviço</th><th>Data</th><th>Horário</th><th>Valor</th><th>Modalidade</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody id="appointmentsTbody">${appointmentsRows()}</tbody>
+  </table></div>`;
+}
+
+function appointmentsRows(filter) {
+  let list = appointments;
+  if (filter && filter !== 'Todas') list = list.filter(a => {
+    if (filter==='Confirmado') return a.status==='confirmed';
+    if (filter==='Pendente') return a.status==='pending';
+    if (filter==='Cancelado') return a.status==='canceled';
+    return true;
+  });
+  return list.map(a=>`<tr>
+    <td style="color:var(--soft);font-size:0.8rem">#${a.id}</td>
+    <td style="font-weight:500">${a.patient}</td>
+    <td style="font-size:0.82rem;color:var(--mid)">${a.service}</td>
+    <td style="font-family:monospace;font-size:0.82rem">${a.date}</td>
+    <td style="font-family:monospace;font-size:0.82rem">${a.time}</td>
+    <td style="font-weight:600;color:var(--sage)">${a.value}</td>
+    <td style="font-size:0.82rem">${a.type}</td>
+    <td><span class="status-pill sp-${a.status}">${{confirmed:'Confirmado',pending:'Pendente',canceled:'Cancelado'}[a.status]}</span></td>
+    <td>
+      ${a.status==='pending'?`<button class="action-btn success" onclick="confirmAppointment(${a.id})">✓</button>`:''}
+      ${a.status!=='canceled'?`<button class="action-btn danger" onclick="cancelAppointment(${a.id})">Cancelar</button>`:''}
+    </td>
+  </tr>`).join('');
+}
+
+function filterAppointments(f) {
+  const el = document.getElementById('appointmentsTbody');
+  if (el) el.innerHTML = appointmentsRows(f === 'Todas' ? null : f);
+}
+
+function confirmAppointment(id) {
+  const a = appointments.find(x => x.id === id);
+  if (a) { a.status = 'confirmed'; renderAdmin('agenda'); showToast('✓ Consulta confirmada!'); }
+}
+
+function cancelAppointment(id) {
+  const a = appointments.find(x => x.id === id);
+  if (a) { a.status = 'canceled'; renderAdmin('agenda'); showToast('Consulta cancelada.'); }
+}
+
+function openNewAppointment() {
+  openModal('Nova Consulta', `
+    <div class="form-grid">
+      <div class="form-group full"><label class="form-label">Paciente</label>
+        <select class="form-select" id="naPat"><option value="">Selecione...</option>${patients.map(p=>`<option>${p.name}</option>`).join('')}</select>
+      </div>
+      <div class="form-group"><label class="form-label">Serviço</label>
+        <select class="form-select" id="naServ"><option>Terapia Individual</option><option>Terapia de Casal</option><option>Consulta Online</option><option>Avaliação Psicológica</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Valor (R$)</label><input class="form-input" id="naVal" placeholder="180.00"></div>
+      <div class="form-group"><label class="form-label">Data</label><input class="form-input" type="date" id="naDat"></div>
+      <div class="form-group"><label class="form-label">Horário</label><input class="form-input" type="time" id="naTime"></div>
+      <div class="form-group"><label class="form-label">Modalidade</label>
+        <select class="form-select" id="naMode"><option>Presencial</option><option>Online</option></select>
+      </div>
+    </div>`, () => {
+    const pat = document.getElementById('naPat').value;
+    if (!pat) { showToast('⚠ Selecione um paciente'); return; }
+    appointments.push({ id: appointments.length+1, patient: pat, service: document.getElementById('naServ').value, date: document.getElementById('naDat').value||'—', time: document.getElementById('naTime').value||'—', status:'pending', value:'R$ '+(document.getElementById('naVal').value||'180'), type: document.getElementById('naMode').value });
+    closeModal(); renderAdmin('agenda'); showToast('✓ Consulta criada!');
+  });
+}
+
+function renderPatients() {
+  return `
+  <div class="sec-header">
+    <div class="sec-title">${patients.length} pacientes cadastrados</div>
+    <button class="sec-btn" onclick="openAddPatient()">+ Novo Paciente</button>
+  </div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Nome</th><th>Contato</th><th>Plano</th><th>Sessões</th><th>Próxima</th><th>Status</th><th>Desde</th><th>Ações</th></tr></thead>
+    <tbody>${patients.map(p=>`<tr>
+      <td>
+        <div style="font-weight:600;font-size:0.88rem">${p.name}</div>
+        <div style="font-size:0.75rem;color:var(--soft)">${p.reason}</div>
+      </td>
+      <td style="font-size:0.8rem"><div>${p.email}</div><div style="color:var(--soft)">${p.phone}</div></td>
+      <td style="font-size:0.82rem">${p.plan}</td>
+      <td style="text-align:center;font-weight:600">${p.sessions}</td>
+      <td style="font-size:0.8rem">${p.next}</td>
+      <td><span class="status-pill sp-${p.status}">${{active:'Ativo',new:'Novo',paused:'Pausado'}[p.status]}</span></td>
+      <td style="font-size:0.8rem;color:var(--soft)">${p.since}</td>
+      <td>
+        <button class="action-btn" onclick="viewPatient(${p.id})">Ver</button>
+        <button class="action-btn danger" onclick="removePatient(${p.id})">Remover</button>
+      </td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function viewPatient(id) {
+  const p = patients.find(x => x.id === id);
+  if (!p) return;
+  openModal(`Paciente: ${p.name}`, `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+      <div class="mini-card"><div class="mini-card-title">E-mail</div>${p.email}</div>
+      <div class="mini-card"><div class="mini-card-title">Telefone</div>${p.phone}</div>
+      <div class="mini-card"><div class="mini-card-title">Plano</div>${p.plan}</div>
+      <div class="mini-card"><div class="mini-card-title">Sessões realizadas</div>${p.sessions}</div>
+      <div class="mini-card"><div class="mini-card-title">Gênero</div>${p.gender}</div>
+      <div class="mini-card"><div class="mini-card-title">Status</div><span class="status-pill sp-${p.status}">${{active:'Ativo',new:'Novo',paused:'Pausado'}[p.status]}</span></div>
+    </div>
+    <div class="mini-card" style="margin-bottom:1rem"><div class="mini-card-title">Motivo do atendimento</div><p style="font-size:0.88rem;color:var(--mid)">${p.reason}</p></div>
+    <div class="mini-card"><div class="mini-card-title">Próxima sessão</div>${p.next}</div>
+  `, null);
+  document.getElementById('modalSave').style.display = 'none';
+}
+
+function removePatient(id) {
+  if (confirm('Remover este paciente? Esta ação não pode ser desfeita.')) {
+    patients = patients.filter(p => p.id !== id);
+    renderAdmin('patients');
+    showToast('Paciente removido.');
+  }
+}
+
+function openAddPatient() {
+  openModal('Novo Paciente', `
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Nome</label><input class="form-input" id="npName" placeholder="Nome completo"></div>
+      <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" id="npEmail" placeholder="email@exemplo.com"></div>
+      <div class="form-group"><label class="form-label">Telefone</label><input class="form-input" id="npPhone" placeholder="(86) 9 0000-0000"></div>
+      <div class="form-group"><label class="form-label">Plano</label>
+        <select class="form-select" id="npPlan"><option>Avulsa</option><option>Mensal</option><option>Trimestral</option></select>
+      </div>
+      <div class="form-group full"><label class="form-label">Motivo</label><input class="form-input" id="npReason" placeholder="Motivo do atendimento"></div>
+    </div>`, () => {
+    const name = document.getElementById('npName').value;
+    if (!name) { showToast('⚠ Preencha o nome'); return; }
+    patients.push({ id: nextPatientId++, name, email: document.getElementById('npEmail').value, phone: document.getElementById('npPhone').value, birth:'—', gender:'—', status:'new', plan: document.getElementById('npPlan').value, sessions:0, next:'—', reason: document.getElementById('npReason').value||'—', since:'Mai 2025' });
+    closeModal(); renderAdmin('patients'); showToast('✓ Paciente adicionado!');
+  });
+}
+
+function renderSessions() {
+  return `
+  <div class="sec-header"><div class="sec-title">Registro de Sessões</div><button class="sec-btn" onclick="openNewSession()">+ Registrar Sessão</button></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Paciente</th><th>Data</th><th>Serviço</th><th>Observações</th><th>Pagamento</th></tr></thead>
+    <tbody>
+      <tr><td style="font-weight:500">Mariana Silva</td><td>13/05/2025</td><td>Terapia Individual</td><td style="font-size:0.82rem;color:var(--mid)">Trabalhou regulação emocional. Boa evolução.</td><td><span class="status-pill sp-confirmed">Pago</span></td></tr>
+      <tr><td style="font-weight:500">Rafael Moura</td><td>14/05/2025</td><td>Terapia Individual</td><td style="font-size:0.82rem;color:var(--mid)">Sessão focada em padrões de pensamento.</td><td><span class="status-pill sp-confirmed">Pago</span></td></tr>
+      <tr><td style="font-weight:500">Camila & André</td><td>15/05/2025</td><td>Terapia de Casal</td><td style="font-size:0.82rem;color:var(--mid)">Exercício de comunicação não-violenta.</td><td><span class="status-pill sp-pending">Pendente</span></td></tr>
+    </tbody>
+  </table></div>`;
+}
+
+function openNewSession() {
+  openModal('Registrar Sessão', `
+    <div class="form-grid">
+      <div class="form-group full"><label class="form-label">Paciente</label>
+        <select class="form-select" id="nsP">${patients.map(p=>`<option>${p.name}</option>`).join('')}</select>
+      </div>
+      <div class="form-group"><label class="form-label">Data</label><input class="form-input" type="date" id="nsD"></div>
+      <div class="form-group"><label class="form-label">Serviço</label>
+        <select class="form-select"><option>Terapia Individual</option><option>Terapia de Casal</option><option>Consulta Online</option></select>
+      </div>
+      <div class="form-group full"><label class="form-label">Anotações clínicas (privado)</label><textarea class="form-textarea" placeholder="Registro confidencial da sessão..."></textarea></div>
+      <div class="form-group"><label class="form-label">Status de pagamento</label>
+        <select class="form-select"><option>Pago</option><option>Pendente</option></select>
+      </div>
+    </div>`, () => { closeModal(); showToast('✓ Sessão registrada!'); });
+}
+
+function renderFinance() {
+  return `
+  <div class="metrics-grid" style="margin-bottom:2rem">
+    <div class="metric-card"><div class="metric-label">Receita Mai 2025</div><div class="metric-value">R$ 6.840</div><div class="metric-change">38 sessões</div></div>
+    <div class="metric-card"><div class="metric-label">Recebido</div><div class="metric-value" style="color:var(--success)">R$ 5.940</div><div class="metric-change">87% do total</div></div>
+    <div class="metric-card"><div class="metric-label">Pendente</div><div class="metric-value" style="color:var(--clay)">R$ 900</div><div class="metric-change neg">5 pacientes</div></div>
+    <div class="metric-card"><div class="metric-label">Projeção Anual</div><div class="metric-value" style="font-size:1.3rem">R$ 82.080</div><div class="metric-change">↑ tendência alta</div></div>
+  </div>
+  <div class="sec-header"><div class="sec-title">Histórico de Pagamentos</div></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Paciente</th><th>Serviço</th><th>Valor</th><th>Data</th><th>Método</th><th>Status</th></tr></thead>
+    <tbody>
+      ${[['Mariana Silva','Plano Mensal','R$ 620','15/05','Cartão','confirmed'],
+         ['Rafael Moura','Sessão Avulsa','R$ 180','14/05','PIX','confirmed'],
+         ['Pedro Henrique','Sessão Avulsa','R$ 160','13/05','PIX','confirmed'],
+         ['Camila & André','Terapia de Casal','R$ 250','15/05','Boleto','pending'],
+         ['Luciana Paz','Plano Mensal','R$ 620','01/05','Cartão','confirmed']].map(([n,s,v,d,m,st])=>`<tr>
+        <td style="font-weight:500">${n}</td><td style="font-size:0.82rem;color:var(--mid)">${s}</td>
+        <td style="font-weight:700;color:var(--sage)">${v}</td>
+        <td style="font-size:0.82rem">${d}</td><td style="font-size:0.82rem">${m}</td>
+        <td><span class="status-pill sp-${st}">${st==='confirmed'?'Recebido':'Pendente'}</span></td>
+      </tr>`).join('')}
+    </tbody>
+  </table></div>`;
+}
+
+function renderBlog() {
+  return `
+  <div class="sec-header"><div class="sec-title">${blogPosts.length} artigos</div><button class="sec-btn" onclick="openNewPost()">+ Novo Artigo</button></div>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th>Título</th><th>Categoria</th><th>Publicação</th><th>Views</th><th>Status</th><th>Ações</th></tr></thead>
+    <tbody>${blogPosts.map(b=>`<tr>
+      <td style="font-weight:500;max-width:300px">${b.title}</td>
+      <td style="font-size:0.82rem;color:var(--mid)">${b.category}</td>
+      <td style="font-size:0.82rem">${b.date}</td>
+      <td style="font-family:monospace">${b.views}</td>
+      <td><span class="status-pill sp-${b.status==='published'?'confirmed':'pending'}">${b.status==='published'?'Publicado':'Rascunho'}</span></td>
+      <td>
+        <button class="action-btn" onclick="editPost(${b.id})">Editar</button>
+        ${b.status==='draft'?`<button class="action-btn success" onclick="publishPost(${b.id})">Publicar</button>`:''}
+      </td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function openNewPost() {
+  openModal('Novo Artigo', `
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="form-group"><label class="form-label">Título</label><input class="form-input" id="npTitle" placeholder="Título do artigo"></div>
+      <div class="form-group"><label class="form-label">Categoria</label>
+        <select class="form-select" id="npCat"><option>Ansiedade</option><option>Autoconhecimento</option><option>Bem-estar</option><option>Emoções</option><option>Relacionamentos</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Conteúdo</label><textarea class="form-textarea" style="min-height:160px" placeholder="Escreva seu artigo aqui..."></textarea></div>
+    </div>`, () => {
+    const title = document.getElementById('npTitle').value;
+    if (!title) { showToast('⚠ Adicione um título'); return; }
+    blogPosts.push({ id: blogPosts.length+1, title, category: document.getElementById('npCat').value, status:'draft', date:'—', views:0 });
+    closeModal(); renderAdmin('blog'); showToast('✓ Rascunho salvo!');
+  });
+}
+
+function editPost(id) { showToast('✎ Abrindo editor de artigo...'); }
+
+function publishPost(id) {
+  const p = blogPosts.find(b => b.id === id);
+  if (p) {
+    p.status = 'published';
+    p.date = new Date().toLocaleDateString('pt-BR');
+    renderAdmin('blog');
+    showToast('✓ Artigo publicado!');
+  }
+}
+
+function renderSettings() {
+  return `
+  <div style="max-width:640px">
+    <div class="form-card" style="margin-bottom:1.5rem">
+      <div class="form-card-title">👤 Perfil Profissional</div>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Nome</label><input class="form-input" value="Thais Thaila"></div>
+        <div class="form-group"><label class="form-label">CRP</label><input class="form-input" value="22/00000"></div>
+        <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" value="thais@thaisthailapsi.com.br"></div>
+        <div class="form-group"><label class="form-label">WhatsApp</label><input class="form-input" value="(86) 9 9999-9999"></div>
+        <div class="form-group full"><label class="form-label">Bio</label><textarea class="form-textarea">Psicóloga clínica com abordagem integrativa. Atendo presencialmente em Teresina-PI e online.</textarea></div>
+      </div>
+      <button class="sec-btn" style="margin-top:1rem" onclick="showToast('✓ Perfil salvo!')">Salvar alterações</button>
+    </div>
+    <div class="form-card" style="margin-bottom:1.5rem">
+      <div class="form-card-title">⏰ Horários de Atendimento</div>
+      ${['Segunda','Terça','Quarta','Quinta','Sexta'].map(d=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0;border-bottom:1px solid var(--border)">
+          <span style="font-size:0.88rem;width:80px">${d}</span>
+          <input class="form-input" value="08:00" style="width:90px;padding:0.4rem 0.7rem;font-size:0.82rem"> até
+          <input class="form-input" value="18:00" style="width:90px;padding:0.4rem 0.7rem;font-size:0.82rem">
+          <input type="checkbox" checked style="accent-color:var(--sage)">
+        </div>`).join('')}
+      <button class="sec-btn" style="margin-top:1rem" onclick="showToast('✓ Horários salvos!')">Salvar horários</button>
+    </div>
+    <div class="form-card">
+      <div class="form-card-title">🔐 Alterar Senha</div>
+      <div class="form-grid">
+        <div class="form-group full"><label class="form-label">Senha atual</label><input class="form-input" type="password" placeholder="••••••••"></div>
+        <div class="form-group"><label class="form-label">Nova senha</label><input class="form-input" type="password" placeholder="••••••••"></div>
+        <div class="form-group"><label class="form-label">Confirmar</label><input class="form-input" type="password" placeholder="••••••••"></div>
+      </div>
+      <button class="sec-btn" style="margin-top:1rem" onclick="showToast('✓ Senha alterada!')">Atualizar senha</button>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════
+//  MODAL
+// ══════════════════════════════════
+let _saveCallback = null;
+function openModal(title, body, onSave) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalSave').style.display = onSave ? 'block' : 'none';
+  _saveCallback = onSave;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+function saveModal() { if (_saveCallback) _saveCallback(); }
+
+// ══════════════════════════════════
+//  UTILS
+// ══════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ══════════════════════════════════
+//  INIT
+// ══════════════════════════════════
+// Nav show on home page only
+document.querySelectorAll('.view').forEach(v => {
+  const obs = new MutationObserver(() => {
+    const isHome = document.getElementById('page-home').classList.contains('active');
+    const isAdmin = document.getElementById('page-admin').classList.contains('active');
+    document.getElementById('mainNav').style.display = isAdmin ? 'none' : 'flex';
+  });
+  obs.observe(v, { attributes:true });
+});
+</script>
+</body>
+</html>
